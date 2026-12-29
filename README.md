@@ -19,6 +19,11 @@ có app quản trị tổng và app cửa hàng.
 
 Mỗi cửa hàng có dữ liệu riêng (khách hàng, danh mục, báo giá, thương hiệu). Quản trị chỉ xem số liệu tổng hợp, không mở phiếu chi tiết.
 
+## Trang giới thiệu và danh sách chờ
+
+Trang giới thiệu ở `/gioi-thieu`. Email đăng ký được lưu vào PostgreSQL, bảng `waitlist_signups`. Cần đặt biến
+`DATABASE_URL` (trên Railway: `${{Postgres.DATABASE_URL}}`); nếu thiếu, form báo lỗi còn ứng dụng vẫn chạy bình thường.
+
 ## Chạy thử trên máy
 
 Cần Node.js 18 trở lên.
