@@ -1,0 +1,15 @@
+{
+  "name": "Doe Quote – Báo giá",
+  "short_name": "Doe Quote",
+  "description": "Báo giá thiết kế & in ấn, đồng bộ nhiều thiết bị",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#172b4d",
+  "theme_color": "#172b4d",
+  "lang": "vi",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

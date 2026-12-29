@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b2a41">
+<title>Doe Quote – Quản trị</title>
+<link rel="manifest" href="/admin.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Doe Admin">
+<style>
+:root{--navy:#1b2a41;--accent:#e8890c;--bg:#f4f6fa;--line:#e5e9f0;--muted:#778399;--text:#202b3c;--green:#17845b;--red:#c64b4b;--shadow:0 8px 28px #2036540d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:#fff;font-weight:600}
+button:disabled{opacity:.6;cursor:default}
+button.secondary{background:#edf1f7;color:#273b59}button.outline{background:#fff;color:var(--navy);border:1px solid var(--line)}button.danger{background:#fff;color:var(--red);border:1px solid #f0c9c9}button.small{padding:6px 10px;font-size:12px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;color:var(--text)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}.field{margin-bottom:12px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:230px;background:var(--navy);color:#fff;padding:24px 15px;flex-shrink:0}
+.brand{font-size:21px;font-weight:800;padding:4px 10px 0}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--accent);margin-top:3px}
+.nav{margin-top:26px}.nav button{display:block;width:100%;text-align:left;background:transparent;color:#c9d4e6;margin-bottom:4px;padding:11px 12px}
+.nav button.active{background:#ffffff1c;color:#fff}
+.userbox{position:fixed;bottom:20px;width:200px;color:#d7e0ee;font-size:12px}.userbox b{display:block;color:#fff;font-size:13px}
+.userbox .ub{display:flex;gap:6px;margin-top:8px}.userbox button{padding:6px 9px;font-size:11px;background:#ffffff1f}
+.main{flex:1;min-width:0}.topbar{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+.content{padding:24px 26px 50px}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}.pagehead h1{margin:0 0 3px;font-size:22px}.pagehead p{margin:0;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:18px}.panel-body{padding:18px}.panel h3{margin:0 0 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.stat .l{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px}.stat .v{font-size:22px;font-weight:800;margin:6px 0 2px}.stat .f{font-size:12px;color:var(--muted)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+td.m,th.m{text-align:right}.empty{padding:26px;text-align:center;color:var(--muted)}
+.badge{display:inline-block;background:#edf5f1;color:#18734f;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}.badge.off{background:#fdeeee;color:#b03a3a}
+.bar{height:9px;border-radius:6px;background:#eef1f6;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--accent)}
+.bar2{display:flex;height:9px;border-radius:6px;overflow:hidden;background:#eef1f6;min-width:140px}.bar2 i:first-child{background:#8ea6c9}.bar2 i:last-child{background:var(--accent)}
+.legend{font-size:12px;color:var(--muted);margin-bottom:10px}.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px}
+.modal-back{position:fixed;inset:0;background:#0a142666;display:none;align-items:center;justify-content:center;z-index:100;padding:14px}.modal-back.show{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}.modal-head h3{margin:0}
+.modal-body{padding:18px;overflow:auto}.modal-foot{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1c2b45;color:#fff;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:400}.toast.show{opacity:1}
+.login-back{position:fixed;inset:0;background:linear-gradient(135deg,var(--navy),#0b1422);display:none;align-items:center;justify-content:center;z-index:300;padding:16px}
+.login-card{background:#fff;border-radius:16px;padding:28px;width:100%;max-width:380px}.login-card h2{margin:14px 0 4px}.login-card p{color:var(--muted);margin:0 0 16px}.login-msg{color:var(--red);min-height:20px;font-size:13px;margin:4px 0 8px}
+@media(max-width:700px){.app{display:block}.sidebar{width:100%;padding:12px}.brand{display:inline-block}.brand small{display:none}.nav{display:flex;margin-top:8px}.nav button{white-space:nowrap}.userbox{position:static;width:auto;margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.userbox .ub{margin:0}.content{padding:16px}.topbar{padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">DOE QUOTE<small>QUẢN TRỊ HỆ THỐNG</small></div>
+  <nav class="nav">
+    <button data-p="stats" class="active">▥ Thống kê tổng</button>
+    <button data-p="stores" id="navStores">▣ Cửa hàng</button>
+  </nav>
+  <div class="userbox"><b id="meName"></b><span>Quản trị viên</span><div class="ub"><button onclick="pwModal()">Đổi mật khẩu</button><button onclick="logout()">Đăng xuất</button></div></div>
+</aside>
+<main class="main">
+  <header class="topbar"><strong id="topTitle">Thống kê tổng</strong><span id="today" style="color:var(--muted)"></span></header>
+  <div class="content" id="view"></div>
+</main>
+</div>
+<div class="modal-back" id="mb"><div class="modal"><div class="modal-head"><h3 id="mt"></h3><button class="secondary small" onclick="closeModal()">✕</button></div><div class="modal-body" id="mbody"></div><div class="modal-foot" id="mfoot"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="login-back" id="loginBack"><div class="login-card">
+ <div class="brand" style="color:var(--navy);padding:0">DOE QUOTE <small style="color:var(--accent)">QUẢN TRỊ HỆ THỐNG</small></div>
+ <div id="loginPane"><h2>Đăng nhập quản trị</h2><p>Chỉ dành cho tài khoản quản trị viên.</p>
+  <form onsubmit="return doLogin(event)"><div class="field"><label>Tên đăng nhập</label><input id="lg_user" autocomplete="username" autocapitalize="none" required></div>
+  <div class="field"><label>Mật khẩu</label><input id="lg_pass" type="password" autocomplete="current-password" required></div>
+  <div class="login-msg" id="loginMsg"></div><button style="width:100%" id="lg_btn">Đăng nhập</button></form><p style="color:var(--muted);font-size:12px;margin:12px 0 0">Quên mật khẩu quản trị: xem mục “Đặt lại mật khẩu quản trị” trong README.</p></div>
+ <div id="forcePane" style="display:none"><h2>Đổi mật khẩu</h2><p>Bạn đang dùng mật khẩu mặc định. Hãy tạo mật khẩu riêng để tiếp tục.</p>
+  <form onsubmit="return doForce(event)"><div class="field"><label>Mật khẩu hiện tại</label><input id="fp_old" type="password" required></div>
+  <div class="field"><label>Mật khẩu mới (từ 6 ký tự)</label><input id="fp_new" type="password" required></div>
+  <div class="field"><label>Nhập lại mật khẩu mới</label><input id="fp_new2" type="password" required></div>
+  <div class="login-msg" id="forceMsg"></div><button style="width:100%">Lưu mật khẩu</button></form></div>
+</div></div>
+<script>
+let ME=null,page='stats',STORES=[];
+const $=id=>document.getElementById(id),val=id=>$(id)?.value??'';
+const money=n=>(Number(n)||0).toLocaleString('vi-VN')+' ₫';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const z=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;
+const fmtDT=v=>{if(!v)return '—';const d=new Date(v);return isNaN(d)?'—':`${z(d.getHours())}:${z(d.getMinutes())} ${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()}`};
+function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+async function api(path,method='GET',body){
+  const r=await fetch(path,{method,credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'doe'},body:body===undefined?undefined:JSON.stringify(body)});
+  let d=null;try{d=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error((d&&d.error)||'Lỗi '+r.status);e.status=r.status;e.data=d;throw e}return d}
+function openModal(t,b,f){$('mt').textContent=t;$('mbody').innerHTML=b;$('mfoot').innerHTML=f||'';$('mb').classList.add('show')}
+function closeModal(){$('mb').classList.remove('show')}
+$('mb').addEventListener('click',e=>{if(e.target.id==='mb')closeModal()});
+$('today').textContent=new Date().toLocaleDateString('vi-VN',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+function go(p){page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===p));$('topTitle').textContent=p==='stats'?'Thống kê tổng':'Quản lý cửa hàng';(p==='stats'?statsPage:storesPage)()}
+function head(t,d,b=''){return `<div class="pagehead"><div><h1>${t}</h1><p>${d}</p></div><div>${b}</div></div>`}
+let RESET_N=0;function setBadge(){const b=$('navStores');if(b)b.innerHTML='▣ Cửa hàng'+(RESET_N?` <span class="badge" style="background:#ffb020;color:#3a2600;margin-left:4px">${RESET_N}</span>`:'')}
+async function checkResets(){try{STORES=(await api('/api/admin/stores')).stores;RESET_N=STORES.filter(s=>s.owner&&s.owner.resetRequested).length;setBadge()}catch(e){}}
+function onErr(e){if(e.status===401){ME=null;showLogin(e.message)}else if(e.data&&e.data.mustChange)showForce();else toast(e.message)}
+
+/* ---- đăng nhập ---- */
+function showLogin(m){$('loginBack').style.display='flex';$('loginPane').style.display='';$('forcePane').style.display='none';$('loginMsg').textContent=m||'';setTimeout(()=>$('lg_user').focus(),50)}
+function showForce(){$('loginBack').style.display='flex';$('loginPane').style.display='none';$('forcePane').style.display=''}
+async function doLogin(ev){ev.preventDefault();$('lg_btn').disabled=true;$('loginMsg').textContent='';
+  try{const u=(await api('/api/login','POST',{username:val('lg_user'),password:val('lg_pass')})).user;$('lg_pass').value='';
+    if(u.role!=='admin'){await api('/api/logout','POST');$('loginMsg').textContent='Tài khoản này không phải quản trị viên. Hãy đăng nhập ở trang cửa hàng.';$('lg_btn').disabled=false;return false}
+    ME=u;after()}catch(e){$('loginMsg').textContent=e.status?e.message:'Không kết nối được máy chủ.'}
+  $('lg_btn').disabled=false;return false}
+async function doForce(ev){ev.preventDefault();if(val('fp_new')!==val('fp_new2')){$('forceMsg').textContent='Mật khẩu nhập lại không khớp.';return false}
+  try{await api('/api/me/password','POST',{oldPassword:val('fp_old'),newPassword:val('fp_new')});ME.mustChange=false;['fp_old','fp_new','fp_new2'].forEach(i=>$(i).value='');after()}catch(e){$('forceMsg').textContent=e.message}return false}
+function after(){if(ME.mustChange){showForce();return}$('loginBack').style.display='none';$('meName').textContent=ME.name;go(page);checkResets();setInterval(checkResets,60000)}
+async function boot(){try{const u=(await api('/api/me')).user;if(u.role!=='admin'){location.replace('/');return}ME=u;after()}catch(e){showLogin(e.status?'':'Không kết nối được máy chủ.')}}
+async function logout(){try{await api('/api/logout','POST')}catch(e){}location.reload()}
+function pwModal(){openModal('Đổi mật khẩu',`<div class="field"><label>Mật khẩu hiện tại</label><input id="cp_old" type="password"></div><div class="field"><label>Mật khẩu mới (từ 6 ký tự)</label><input id="cp_new" type="password"></div><div class="field"><label>Nhập lại</label><input id="cp_new2" type="password"></div>`,`<button class="secondary" onclick="closeModal()">Hủy</button><button onclick="doPw()">Lưu</button>`)}
+async function doPw(){if(val('cp_new')!==val('cp_new2'))return toast('Mật khẩu nhập lại không khớp.');try{await api('/api/me/password','POST',{oldPassword:val('cp_old'),newPassword:val('cp_new')});closeModal();toast('Đã đổi mật khẩu.')}catch(e){toast(e.message)}}
+
+/* ---- thống kê tổng ---- */
+let LAST=null;
+function range(p){const n=new Date(),y=n.getFullYear(),m=n.getMonth();
+  if(p==='month')return[ymd(new Date(y,m,1)),ymd(new Date(y,m+1,0))];
+  if(p==='lastmonth')return[ymd(new Date(y,m-1,1)),ymd(new Date(y,m,0))];
+  if(p==='year')return[y+'-01-01',y+'-12-31'];
+  if(p==='all')return['',''];return null}
+async function statsPage(){
+  if(!STORES.length){try{STORES=(await api('/api/admin/stores')).stores}catch(e){return onErr(e)}}
+  const [a,b]=range('month');
+  $('view').innerHTML=head('Thống kê tổng','Doanh số gộp của tất cả cửa hàng. Báo giá (BG) và đơn hàng (DH) được lọc riêng.',`<button class="outline" onclick="exportCSV()">⬇ Xuất CSV</button>`)+
+  `<div class="panel"><div class="panel-body"><div class="filters">
+   <div><label>Cửa hàng</label><select id="f_store" onchange="loadStats()"><option value="">Tất cả cửa hàng</option>${STORES.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+   <div><label>Loại</label><select id="f_type" onchange="loadStats()"><option value="all">Tất cả (BG + DH)</option><option value="quote">Báo giá (BG)</option><option value="order">Đơn hàng (DH)</option></select></div>
+   <div><label>Khoảng thời gian</label><select id="f_preset" onchange="preset()"><option value="month">Tháng này</option><option value="lastmonth">Tháng trước</option><option value="year">Năm nay</option><option value="all">Tất cả</option><option value="custom">Tùy chọn</option></select></div>
+   <div><label>Từ ngày</label><input type="date" id="f_from" value="${a}" onchange="$('f_preset').value='custom';loadStats()"></div>
+   <div><label>Đến ngày</label><input type="date" id="f_to" value="${b}" onchange="$('f_preset').value='custom';loadStats()"></div>
+  </div></div></div><div id="statsOut"><div class="empty">Đang tải…</div></div>`;
+  loadStats()}
+function preset(){const r=range(val('f_preset'));if(r){$('f_from').value=r[0];$('f_to').value=r[1]}loadStats()}
+async function loadStats(){
+  const q=new URLSearchParams({from:val('f_from'),to:val('f_to'),type:val('f_type'),storeId:val('f_store')});
+  try{LAST=await api('/api/admin/stats?'+q);renderStats()}catch(e){onErr(e)}}
+function renderStats(){
+  const d=LAST,t=d.totals,max=Math.max(1,...d.perStore.map(x=>x.total)),mmax=Math.max(1,...d.months.map(x=>x.total));
+  $('statsOut').innerHTML=`<div class="grid">
+   <div class="stat"><div class="l">TỔNG DOANH SỐ</div><div class="v">${money(t.total)}</div><div class="f">${t.bg.n+t.dh.n} phiếu · không tính phiếu hủy</div></div>
+   <div class="stat"><div class="l">ĐƠN HÀNG (DH)</div><div class="v">${money(t.dh.v)}</div><div class="f">${t.dh.n} đơn hàng</div></div>
+   <div class="stat"><div class="l">BÁO GIÁ (BG)</div><div class="v">${money(t.bg.v)}</div><div class="f">${t.bg.n} báo giá chưa xác nhận</div></div>
+   <div class="stat"><div class="l">ĐÃ THANH TOÁN</div><div class="v">${money(t.paid)}</div><div class="f">${t.total?Math.round(t.paid/t.total*100):0}% tổng doanh số</div></div>
+   <div class="stat"><div class="l">CỬA HÀNG</div><div class="v">${t.activeStores}/${t.stores}</div><div class="f">đang hoạt động / tổng số</div></div></div>
+  <div class="panel"><div class="panel-body"><h3>Doanh số theo cửa hàng</h3><div class="table-wrap"><table><thead><tr><th>Cửa hàng</th><th class="m">Số BG</th><th class="m">Giá trị BG</th><th class="m">Số DH</th><th class="m">Giá trị DH</th><th class="m">Tổng</th><th class="m">Đã thu</th><th>Tỷ trọng</th></tr></thead><tbody>${d.perStore.length?d.perStore.map(s=>`<tr><td><b>${esc(s.name)}</b> ${s.active?'':'<span class="badge off">Khóa</span>'}</td><td class="m">${s.bg.n}</td><td class="m">${money(s.bg.v)}</td><td class="m">${s.dh.n}</td><td class="m">${money(s.dh.v)}</td><td class="m"><b>${money(s.total)}</b></td><td class="m">${money(s.paid)}</td><td><div class="bar"><i style="width:${Math.round(s.total/max*100)}%"></i></div></td></tr>`).join('')+`<tr><td><b>TỔNG</b></td><td class="m"><b>${t.bg.n}</b></td><td class="m"><b>${money(t.bg.v)}</b></td><td class="m"><b>${t.dh.n}</b></td><td class="m"><b>${money(t.dh.v)}</b></td><td class="m"><b>${money(t.total)}</b></td><td class="m"><b>${money(t.paid)}</b></td><td></td></tr>`:'<tr><td colspan="8" class="empty">Chưa có cửa hàng.</td></tr>'}</tbody></table></div></div></div>
+  <div class="panel"><div class="panel-body"><h3>Doanh số theo tháng</h3><div class="legend"><b style="background:#8ea6c9"></b>Báo giá (BG)<b style="background:var(--accent)"></b>Đơn hàng (DH)</div><div class="table-wrap"><table><thead><tr><th>Tháng</th><th class="m">BG</th><th class="m">DH</th><th class="m">Tổng</th><th>Biểu đồ</th></tr></thead><tbody>${d.months.length?d.months.map(m=>`<tr><td>${esc(m.m)}</td><td class="m">${money(m.bg)}</td><td class="m">${money(m.dh)}</td><td class="m"><b>${money(m.total)}</b></td><td><div class="bar2" style="width:${Math.max(6,Math.round(m.total/mmax*100))}%"><i style="width:${m.total?m.bg/m.total*100:0}%"></i><i style="width:${m.total?m.dh/m.total*100:0}%"></i></div></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Không có dữ liệu trong khoảng này.</td></tr>'}</tbody></table></div></div></div>`}
+function exportCSV(){if(!LAST)return;const rows=[['Cửa hàng','Số BG','Giá trị BG','Số DH','Giá trị DH','Tổng','Đã thanh toán','Phiếu hủy'],...LAST.perStore.map(s=>[s.name,s.bg.n,s.bg.v,s.dh.n,s.dh.v,s.total,s.paid,s.cancelled])];
+  const csv='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='thong-ke-tong-'+ymd(new Date())+'.csv';a.click()}
+
+/* ---- cửa hàng ---- */
+async function storesPage(){
+  $('view').innerHTML=head('Quản lý cửa hàng','Mỗi cửa hàng có chủ cửa hàng riêng; chủ cửa hàng tự tạo tài khoản nhân viên.',`<button onclick="storeModal()">＋ Thêm cửa hàng</button>`)+`<div class="panel"><div class="panel-body"><div class="table-wrap" id="storeRows"><div class="empty">Đang tải…</div></div></div></div>`;
+  try{STORES=(await api('/api/admin/stores')).stores;RESET_N=STORES.filter(s=>s.owner&&s.owner.resetRequested).length;setBadge();renderStores()}catch(e){onErr(e)}}
+function renderStores(){
+  $('storeRows').innerHTML=STORES.length?`<table><thead><tr><th>Cửa hàng</th><th>Chủ cửa hàng</th><th class="m">Nhân viên</th><th class="m">BG / DH</th><th>Hoạt động gần nhất</th><th>Trạng thái</th><th></th></tr></thead><tbody>${STORES.map(s=>`<tr><td><b>${esc(s.name)}</b>${s.note?`<br><small style="color:var(--muted)">${esc(s.note)}</small>`:''}</td><td>${s.owner?esc(s.owner.name)+'<br><small style="color:var(--muted)">@'+esc(s.owner.username)+'</small>'+(s.owner.resetRequested?'<br><span class="badge" style="background:#fff3dc;color:#9a6200">Xin đặt lại MK · '+fmtDT(s.owner.resetRequested)+'</span>':''):'—'}</td><td class="m">${s.staffCount}</td><td class="m">${s.bg} / ${s.dh}</td><td>${fmtDT(s.lastActive)}</td><td>${s.active?'<span class="badge">Hoạt động</span>':'<span class="badge off">Đã khóa</span>'}</td><td style="text-align:right"><button class="outline small" onclick="usersModal('${s.id}')">Tài khoản</button> <button class="outline small" onclick="storeModal('${s.id}')">Sửa</button> <button class="outline small" onclick="resetOwner('${s.id}')">Đặt lại MK chủ</button> <button class="outline small" onclick="toggleStore('${s.id}')">${s.active?'Khóa':'Mở khóa'}</button> <button class="danger small" onclick="delStore('${s.id}')">Xóa</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Chưa có cửa hàng. Bấm “Thêm cửa hàng” để bắt đầu.</div>'}
+function storeModal(id){const s=id?STORES.find(x=>x.id===id):null;
+  openModal(s?'Sửa cửa hàng':'Thêm cửa hàng',`<div class="field"><label>Tên cửa hàng</label><input id="sf_name" value="${esc(s?s.name:'')}"></div><div class="field"><label>Ghi chú</label><input id="sf_note" value="${esc(s?s.note:'')}"></div>${s?'':`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="field"><label>Họ tên chủ cửa hàng</label><input id="sf_oname"></div><div class="field"><label>Tên đăng nhập chủ cửa hàng (a-z, 0-9, . _ -)</label><input id="sf_ouser" autocapitalize="none"></div><div class="field"><label>Mật khẩu tạm (từ 6 ký tự)</label><input id="sf_opass" autocomplete="off"></div><p style="color:var(--muted);font-size:12px">Chủ cửa hàng sẽ phải đổi mật khẩu ở lần đăng nhập đầu tiên.</p>`}`,`<button class="secondary" onclick="closeModal()">Hủy</button><button onclick="saveStore('${id||''}')">Lưu</button>`)}
+async function saveStore(id){try{if(id)await api('/api/admin/stores/'+id,'PUT',{name:val('sf_name'),note:val('sf_note')});else await api('/api/admin/stores','POST',{name:val('sf_name'),note:val('sf_note'),ownerName:val('sf_oname'),ownerUsername:val('sf_ouser'),password:val('sf_opass')});closeModal();toast('Đã lưu.');STORES=[];storesPage()}catch(e){toast(e.message)}}
+async function toggleStore(id){const s=STORES.find(x=>x.id===id);if(s.active&&!confirm('Khóa cửa hàng "'+s.name+'"? Toàn bộ tài khoản của cửa hàng sẽ bị đăng xuất và không đăng nhập được. Dữ liệu vẫn được giữ.'))return;try{await api('/api/admin/stores/'+id,'PUT',{active:!s.active});toast(s.active?'Đã khóa cửa hàng.':'Đã mở khóa.');storesPage()}catch(e){toast(e.message)}}
+async function resetOwner(id){const s=STORES.find(x=>x.id===id),p=prompt('Mật khẩu tạm mới cho chủ cửa hàng "'+s.name+'" (từ 6 ký tự):');if(!p)return;try{await api('/api/admin/stores/'+id+'/password','POST',{password:p});toast('Đã đặt lại mật khẩu.');storesPage()}catch(e){toast(e.message)}}
+async function delStore(id){const s=STORES.find(x=>x.id===id),n=prompt('XÓA VĨNH VIỄN cửa hàng và toàn bộ dữ liệu (khách hàng, báo giá, nhân viên). Không thể hoàn tác.\nGõ đúng tên cửa hàng để xác nhận:\n'+s.name);if(n===null)return;try{await api('/api/admin/stores/'+id,'DELETE',{confirmName:n});toast('Đã xóa cửa hàng.');STORES=[];storesPage()}catch(e){toast(e.message)}}
+async function usersModal(id){const s=STORES.find(x=>x.id===id);openModal('Tài khoản – '+s.name,'<div class="empty">Đang tải…</div>','<button class="secondary" onclick="closeModal()">Đóng</button>');
+  try{const u=(await api('/api/admin/stores/'+id+'/users')).users;$('mbody').innerHTML=`<table><thead><tr><th>Họ tên</th><th>Đăng nhập</th><th>Vai trò</th><th>Trạng thái</th><th>Gần nhất</th></tr></thead><tbody>${u.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.username)}</td><td>${x.role==='owner'?'Chủ':'Nhân viên'}</td><td>${x.active?'<span class="badge">Hoạt động</span>':'<span class="badge off">Khóa</span>'}</td><td>${fmtDT(x.lastLogin)}</td></tr>`).join('')}</tbody></table>`}catch(e){toast(e.message)}}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+boot();
+</script>
+</body></html>
