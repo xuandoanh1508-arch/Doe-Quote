@@ -152,6 +152,10 @@ const role = (...r) => (req, res, next) => r.includes(req.user.role) ? next() : 
 const noForce = (req, res, next) => req.user.mustChange ? res.status(403).json({ error: 'Vui lòng đổi mật khẩu trước khi tiếp tục.', mustChange: true }) : next();
 const A = wrap => (req, res, next) => Promise.resolve(wrap(req, res, next)).catch(e => { console.error(e); res.status(500).json({ error: 'Lỗi máy chủ.' }); });
 
+/* ---- trang giới thiệu + danh sách chờ (không cần đăng nhập) ---- */
+app.use('/api/waitlist', require('./waitlist')());
+app.get('/gioi-thieu', (req, res) => res.sendFile(path.join(__dirname, 'public', 'landing.html')));
+
 /* ---- đăng nhập ---- */
 const fails = new Map();
 app.post('/api/login', A(async (req, res) => {
